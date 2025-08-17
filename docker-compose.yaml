@@ -70,10 +70,10 @@ services:
     #restart: always
     environment:
       MAGIC_SOCKET_BASE_URL: ${MAGIC_SOCKET_BASE_URL}
-      MAGIC_SERVICE_BASE_URL: ${MAGIC_SERVICE_BASE_URL}
+      MAGIC_SERVICE_BASE_URL: http://localhost:9501
       MAGIC_EDITION: ${MAGIC_EDITION}
     ports:
-      - "8080:8080"
+      - "4002:8080"
     # volumes:
     #   - ./web:/app
     env_file:
@@ -86,8 +86,8 @@ services:
     image: ghcr.io/dtyq/super-magic:${SUPER_MAGIC_TAG-latest}
     container_name: super-magic
     #restart: always
-    profiles:
-      - super-magic
+    # profiles:
+    #   - super-magic
     ports:
       - "8002:8002"
     volumes:
@@ -103,8 +103,8 @@ services:
     image: ghcr.io/dtyq/magic-gateway:${MAGIC_GATEWAY_TAG-latest}
     container_name: magic-gateway
     #restart: always
-    profiles:
-      - magic-gateway
+    # profiles:
+    #   - magic-gateway
     ports:
       - "8001:8001"
     depends_on:
@@ -122,8 +122,8 @@ services:
     image: ghcr.io/dtyq/sandbox-gateway:${SANDBOX_GATEWAY_TAG-latest}
     container_name: sandbox-gateway
     #restart: always
-    profiles:
-      - sandbox-gateway
+    # profiles:
+    #   - sandbox-gateway
     environment:
       SUPER_MAGIC_CONFIG_FILE_PATH: ${SUPER_MAGIC_CONFIG_FILE_PATH:-${PWD}/config/config.yaml}
     depends_on:
